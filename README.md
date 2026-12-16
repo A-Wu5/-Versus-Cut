@@ -1,4 +1,4 @@
-# Versus Poster Maker
+# Versus Cut
 
 Upload player photos, frame them Instagram-style, save a PNG or an animated video of a Street Fighter-style "versus" intro.
 
