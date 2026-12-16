@@ -1,0 +1,7 @@
+@import 'tailwindcss';
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { background: #0d0f1c; color: #e6e8f2; }
+  :where(button, input, select):focus-visible { outline: 2px solid #528bf5; outline-offset: 2px; }
+}
