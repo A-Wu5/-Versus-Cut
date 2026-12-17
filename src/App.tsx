@@ -187,9 +187,6 @@ export default function App() {
             {error}
           </p>
         )}
-      </main>
-
-      <aside className="flex flex-col gap-6">
         <section className="flex flex-col gap-2">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">
             Design
@@ -206,38 +203,9 @@ export default function App() {
             </button>
           ))}
         </section>
+      </main>
 
-        <section className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">
-              Players
-            </h2>
-            <button
-              onClick={() => multi.current!.click()}
-              className="text-xs text-[#8fb1fa] hover:underline"
-            >
-              Add several photos at once
-            </button>
-          </div>
-          {design.slots.map((slot, i) => (
-            <SlotCard
-              key={slot.id}
-              slot={slot}
-              photo={photos[i]}
-              name={names[i]}
-              onUpload={() => pick(i)}
-              onAdjust={() => setEditing(i)}
-              onRemove={() => setPhoto(i, undefined)}
-              onName={(t) => setName(i, { text: t })}
-              onResetName={() => setName(i, { dx: 0, dy: 0 })}
-            />
-          ))}
-          <p className="text-xs text-white/40">
-            Drag a name on the poster to move it. Names too wide for their slot
-            shrink to fit.
-          </p>
-        </section>
-
+      <aside className="flex flex-col gap-6">
         <section className="flex flex-col gap-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">
             Name text
@@ -280,6 +248,35 @@ export default function App() {
               {text.size}
             </span>
           </label>
+          <p className="text-xs text-white/40">
+            Drag a name on the poster to move it.
+          </p>
+        </section>
+        <section className="flex flex-col gap-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-white/50">
+              Players
+            </h2>
+            <button
+              onClick={() => multi.current!.click()}
+              className="text-xs text-[#8fb1fa] hover:underline"
+            >
+              Add several photos at once
+            </button>
+          </div>
+          {design.slots.map((slot, i) => (
+            <SlotCard
+              key={slot.id}
+              slot={slot}
+              photo={photos[i]}
+              name={names[i]}
+              onUpload={() => pick(i)}
+              onAdjust={() => setEditing(i)}
+              onRemove={() => setPhoto(i, undefined)}
+              onName={(t) => setName(i, { text: t })}
+              onResetName={() => setName(i, { dx: 0, dy: 0 })}
+            />
+          ))}
         </section>
       </aside>
 
